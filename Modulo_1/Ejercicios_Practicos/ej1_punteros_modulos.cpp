@@ -46,7 +46,7 @@ bool criterioIdDesc(const ModuloNave &a, const ModuloNave &b) {
   return false;
 }
 
-// FIX: Implementar aquí
+// DONE: Implementar aquí
 // Algoritmo burbuja que recorra el arreglo usando aritmética de punteros *(v + j)
 // e invoque al puntero a función (*compara)(*(v + j), *(v + j + 1)) y a intercambiar(v + j, v + j + 1).
 void ordenarModulos(ModuloNave *v, int n, bool (*compara)(const ModuloNave&, const ModuloNave&)) {

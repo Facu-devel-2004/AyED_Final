@@ -16,12 +16,22 @@ AyED/
 │   ├── Capitulo_6/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
-└── Modulo_2/
+├── Modulo_2/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Capitulo_4/
+│   ├── Capitulo_5/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
+└── Modulo_3/
     ├── Capitulo_1/
     ├── Capitulo_2/
     ├── Capitulo_3/
     ├── Capitulo_4/
     ├── Capitulo_5/
+    ├── Capitulo_6/
+    ├── Capitulo_7/
     ├── Ejercicios_Practicos/
     └── Ejercicios_Teoricos/
 ```
@@ -51,6 +61,20 @@ Desarrolla el pensamiento recursivo, el funcionamiento interno de la pila de lla
 - **Recursión Lineal sobre Vectores y Enteros**: funciones con valor de retorno (`suma`, `mayor`, multiplicación por sumas sucesivas), degradación de complejidad por llamadas redundantes y el error clásico de `--n` frente a `n - 1`.
 - **Recursión Múltiple y Complejidad**: árboles de llamadas, explosión exponencial por recomputación (Fibonacci), estrategia *Divide y Vencerás* en Torres de Hanói y contraste entre complejidad temporal (`O(2^n)`) y espacial (`O(n)`).
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre recursión lineal y manejo de pila, Torres de Hanói, Fibonacci recursivo vs. iterativo, recursión mutua y *helpers* privados recursivos sobre colas y listas enlazadas.
+- **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
+
+### Módulo 3 — Estructuras de Datos Lineales, Plantillas y STL (`Modulo_3/`)
+
+Aborda la programación genérica con plantillas, las estructuras de datos lineales dinámicas y estáticas, y el uso de la Biblioteca Estándar de Plantillas (STL) a lo largo de siete capítulos, ejercicios prácticos y evaluaciones teóricas:
+
+- **Programación Genérica y Plantillas (*Templates*)**: sintaxis básica (`template <class T>` y `template <typename T>`), instanciación de plantillas de clases y parámetros no-tipo en tiempo de compilación.
+- **Arreglos vs. Listas Enlazadas**: comparación de estructuras lineales según disposición en memoria, tamaño dinámico, acceso aleatorio (`O(1)`) frente a secuencial (`O(n)`), inserción/borrado local y sobrecarga de punteros.
+- **Listas Simplemente Enlazadas**: diseño de `Nodo<T>` y `Lista<T>` con nodo centinela, visión recursiva (`cabeza()` y `resto()`), recorridos, operaciones fundamentales (`add`, `size`, `last`, `borrar`, `borrar_last`, `concat`, `esta`), inserción ordenada (`addOrdenado`), eliminación por valor (`borrarDato`) e inserción en posición.
+- **Variantes de Listas**: listas doblemente enlazadas (enlaces `adelante` y `atras`, inserción después de un nodo y casos de eliminación) y listas circulares (nodo de acceso `lc`, recorrido sin bucle infinito y casos borde de borrado).
+- **Pilas (*Stacks*)**: disciplina LIFO, comparativa entre implementación estática sobre arreglo y dinámica por herencia de `Lista<T>`, y algoritmo de balanceo de delimitadores `{[()]}` con detección de los tres tipos de error.
+- **Colas (*Queues*)**: disciplina FIFO, cola dinámica con un puntero (`czo`, `O(n)` al desencolar) frente a dos punteros (`inicio` y `final`, `O(1)`), y cola circular sobre arreglo con aritmética modular (`% MAX`) y celda libre de separación.
+- **Biblioteca Estándar de Plantillas (STL)**: contenedores de secuencia (`vector`, `deque`, `list`, `forward_list`), iteradores, algoritmos genéricos y adaptadores de contenedores (`stack`, `queue`, `priority_queue`).
+- **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre `Lista<T>` con nodo centinela y `ListaDoble`, pila sobre arreglo con balanceo de expresiones, cola circular y cola dinámica `O(1)`, patrones clásicos de parcial con adaptadores STL (`MiCola` con dos pilas, palíndromos y sistema *Undo/Redo*) y ejercicio integrador estilo examen final libre.
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
 ## Compilación y ejecución

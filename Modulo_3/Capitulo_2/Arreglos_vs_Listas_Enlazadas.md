@@ -29,7 +29,7 @@ Una Estructura Lineal organiza sus elementos en una secuencia donde cada element
 4. _Sobrecarga de Memoria_
 
    - Arreglo / Vector Contiguo:
-     Minica (solo almacena datos).
+     Minima (solo almacena datos).
 
    - Lista Enlazada (Dinamica):
      Adicional; cada nodo guarda al menos un puntero al enlace `next`.

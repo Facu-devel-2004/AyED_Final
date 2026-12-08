@@ -53,3 +53,49 @@ int busquedaBinaria(const int arr[], int n, int objetivo) {
 }
 
 ```
+
+## Busqueda en Arboles (ABB vs. Balanceados)
+
+Permite intercalar busquedas con inserciones y borrados dinamicos sin desplazar arreglos contiguos (O(n)). En un ABB simple el promedio es O(log n), pero ante entradas monotonas degenera en O(n); los arboles Balanceados garantizan O(log n) incluso en el peor caso.
+
+## Busqueda por Interpolacion (Interpolation Seach)
+
+Mejora la busqueda binaria cuando los datos ordenados son numericos y presentan una distribucion aproximadamente uniforme. En lugar de partir siempre al medio, estima la posicion del objetivo trazando una recta proporcional entre los valores extremos:
+
+pos = izq + [((objetivo - A[izq]) . (der - izq)) / (A[der] - A[izq])]
+
+- _Complejidad:_
+  - _Caso promedio (distribucion uniforme):_
+    O(log(log n)), crecimiento casi constante incluso para millones de elementos.
+
+  - _Peor caso (distribucion muy asimetrica/exponencial):_
+    O(n) degenera a una busqueda lineal.
+
+```cpp
+int busquedaInterpolacion(const int arr[], int n, int objetivo) {
+  int izq = 0, der = n - 1;
+
+  while(izq <= der && objetivo >= arr[izq] && objetivo <= arr[der]){
+    if (izq == der){
+      return (arr[izq] == objetivo) ? izq : -1;
+    }
+
+    if (arr[der] == arr[izq]){
+      return (arr[izq] == objetivo) ? izq : -1;
+    }
+
+    int pos = izq + ((double)(objetivo - arr[izq]) / (arr[der] - arr[izq])) * (der - izq);
+
+    if (arr[pos] == objetivo){
+      return pos;
+    }
+    if (arr[pos] < objetivo){
+      izq = pos + 1;
+    } else {
+      der = pos - 1;
+    }
+  }
+  return -1;
+}
+
+```

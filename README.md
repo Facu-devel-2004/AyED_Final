@@ -34,6 +34,14 @@ AyED/
 │   ├── Capitulo_7/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
+├── Modulo_4/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Capitulo_4/
+│   ├── Capitulo_5/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
 └── Modulo_5/
     ├── Capitulo_1/
     ├── Capitulo_2/
@@ -81,6 +89,18 @@ Aborda la programación genérica con plantillas, las estructuras de datos linea
 - **Colas (*Queues*)**: disciplina FIFO, cola dinámica con un puntero (`czo`, `O(n)` al desencolar) frente a dos punteros (`inicio` y `final`, `O(1)`), y cola circular sobre arreglo con aritmética modular (`% MAX`) y celda libre de separación.
 - **Biblioteca Estándar de Plantillas (STL)**: contenedores de secuencia (`vector`, `deque`, `list`, `forward_list`), iteradores, algoritmos genéricos y adaptadores de contenedores (`stack`, `queue`, `priority_queue`).
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre `Lista<T>` con nodo centinela y `ListaDoble`, pila sobre arreglo con balanceo de expresiones, cola circular y cola dinámica `O(1)`, patrones clásicos de parcial con adaptadores STL (`MiCola` con dos pilas, palíndromos y sistema *Undo/Redo*) y ejercicio integrador estilo examen final libre.
+- **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
+
+### Módulo 4 — Análisis de Algoritmos y Métodos de Ordenamiento (`Modulo_4/`)
+
+Presenta las herramientas formales para analizar la complejidad asintótica y los principales algoritmos de ordenamiento internos, desde métodos cuadráticos hasta enfoques log-lineales, a lo largo de cinco capítulos, ejercicios prácticos y evaluaciones teóricas:
+
+- **Análisis de Algoritmos y Complejidad Asintótica**: limitaciones del análisis empírico, concepto de operación básica, notaciones formales (`O`, `Ω`, `Θ`), propiedades algebraicas, patrones clásicos de conteo en bucles, jerarquía de tasas de crecimiento y errores frecuentes.
+- **Fundamentos y Propiedades del Ordenamiento (*Sorting*)**: ordenamiento interno frente a externo y atributos clave de diseño: estabilidad (*Stable*), ejecución en el lugar (*In-Place*) y adaptatividad.
+- **Ordenamientos Cuadráticos (`O(n^2)`)**: funcionamiento e implementación en C++ de *Bubble Sort* (con corte temprano por bandera), *Selection Sort* y *Insertion Sort*.
+- **Ordenamiento de Shell (*Shell Sort*)**: método de incrementos decrecientes aplicando inserción sobre sublistas separadas por una brecha (*gap*) decreciente (`gap = int(gap / 2.2)`) hasta la pasada final con `gap = 1`.
+- **Ordenamientos Log-Lineales (`O(n log n)`)**: *Merge Sort* (*Divide y Vencerás* con fusión en el retorno), *Heap Sort* (construcción de *Max-Heap* implícito en arreglo y extracciones iterativas con `heapify`) y *Quick Sort* (partición por pivote, análisis de complejidad promedio frente al peor caso `O(n^2)` y profundidad de pila).
+- **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre instrumentación de métricas (comparaciones y movimientos) en algoritmos cuadráticos y *Shell Sort*, implementación de *Merge Sort* (con prueba de estabilidad sobre registros) y *Heap Sort*, y comparativa entre *Quick Sort* clásico y optimizado (mediana de tres e hibridación con *Insertion Sort*).
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
 ### Módulo 5 — Estructuras No Lineales Jerárquicas: Árboles (`Modulo_5/`)

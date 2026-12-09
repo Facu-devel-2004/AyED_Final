@@ -42,10 +42,17 @@ AyED/
 │   ├── Capitulo_5/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
-└── Modulo_5/
+├── Modulo_5/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
+└── Modulo_6/
     ├── Capitulo_1/
     ├── Capitulo_2/
     ├── Capitulo_3/
+    ├── Capitulo_4/
     ├── Ejercicios_Practicos/
     └── Ejercicios_Teoricos/
 ```
@@ -111,6 +118,17 @@ Introduce las estructuras de datos jerárquicas y no lineales, sus clasificacion
 - **Tipos de Árboles y Aplicaciones Clásicas**: árboles generales, m-arios y binarios; diferencia entre árbol binario lleno (*Full*) y completo (*Complete*); y aplicaciones clásicas como árboles de expresión (notaciones prefija, infija y posfija) y árboles de Huffman (códigos libres de prefijos).
 - **Árboles Binarios de Búsqueda (ABB / BST)**: definición recursiva y propiedad global de orden, ventajas frente a arreglos ordenados, riesgo de degeneración (`O(log n)` a `O(n)`), recorridos en profundidad (preorden, inorden y posorden) y por niveles (BFS con `queue`), y los tres casos de eliminación (hoja, un hijo y dos hijos mediante predecesor o sucesor inorden).
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre implementación completa de `ABB<T>`, árbol `AVL` con factor de balance y rotaciones simples/dobles (`LL`, `RR`, `LR`, `RL`), cola de prioridad (`Max-Heap` sobre arreglo) con validaciones de montículo y de ABB tipo parcial, y ejercicios integradores estilo examen final (verificación de balanceo con tolerancia `<= 2` y estricta `<= 1` en `O(n)`, conteo con poda y ancestro común más bajo `LCA`).
+- **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
+
+### Módulo 6 — Algoritmos de Búsqueda, Tablas Hash, Conjuntos y Diccionarios (`Modulo_6/`)
+
+Aborda los criterios y algoritmos clásicos y avanzados de búsqueda, el diseño de tablas de dispersión con manejo de colisiones y las estructuras asociativas (conjuntos, bolsas y diccionarios) a lo largo de cuatro capítulos, ejercicios prácticos y evaluaciones teóricas:
+
+- **Fundamentos y Restricciones de la Búsqueda**: criterios de evaluación (complejidad temporal, espacial y frecuencia de consultas frente al costo de preprocesamiento), restricciones de orden y tipo de acceso (aleatorio, secuencial y jerárquico) y árbol de decisión para elegir el método adecuado.
+- **Algoritmos de Búsqueda Clásicos y Avanzados**: búsqueda lineal (`O(n)`), búsqueda binaria iterativa (`O(1)` en espacio) y recursiva (`O(log n)`), búsqueda en ABB y árboles balanceados, y búsqueda por interpolación (`O(log(log n))` en distribuciones uniformes frente a `O(n)` en el peor caso).
+- **Tablas de Dispersión (*Hash Tables*)**: definición del TDA (`O(1)` promedio), factor de carga (`λ = N / M`), propiedades de una función hash, resolución de colisiones por dispersión abierta (encadenamiento) y dispersión cerrada (sondeo lineal, cuadrático y doble dispersión), y manejo del borrado lógico mediante estados `VACIO`, `OCUPADO` y `BORRADO`.
+- **Conjuntos (*Set*), Bolsas (*Multiset*) y Diccionarios (*Map*)**: definición del TAD Conjunto (elementos únicos sin índice) frente a Bolsa (con duplicados) y sus seis operaciones fundamentales (pertenencia, unión, intersección, diferencia, subconjunto y cardinalidad).
+- **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ con comparativa de comparaciones entre búsqueda lineal, binaria (iterativa y recursiva) e interpolación; funciones hash para cadenas (suma ASCII vs. polinomial) con `HashAbierta` y `HashCerrada` de tres estados; y operaciones sobre `set`, `unordered_set`, diccionarios de frecuencias (`map`/`unordered_map`) y conjuntos de bits (`bitset<8>` y máscaras *bitwise*).
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
 ## Compilación y ejecución

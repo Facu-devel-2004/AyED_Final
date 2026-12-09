@@ -24,14 +24,20 @@ AyED/
 │   ├── Capitulo_5/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
-└── Modulo_3/
+├── Modulo_3/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Capitulo_4/
+│   ├── Capitulo_5/
+│   ├── Capitulo_6/
+│   ├── Capitulo_7/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
+└── Modulo_5/
     ├── Capitulo_1/
     ├── Capitulo_2/
     ├── Capitulo_3/
-    ├── Capitulo_4/
-    ├── Capitulo_5/
-    ├── Capitulo_6/
-    ├── Capitulo_7/
     ├── Ejercicios_Practicos/
     └── Ejercicios_Teoricos/
 ```
@@ -75,6 +81,16 @@ Aborda la programación genérica con plantillas, las estructuras de datos linea
 - **Colas (*Queues*)**: disciplina FIFO, cola dinámica con un puntero (`czo`, `O(n)` al desencolar) frente a dos punteros (`inicio` y `final`, `O(1)`), y cola circular sobre arreglo con aritmética modular (`% MAX`) y celda libre de separación.
 - **Biblioteca Estándar de Plantillas (STL)**: contenedores de secuencia (`vector`, `deque`, `list`, `forward_list`), iteradores, algoritmos genéricos y adaptadores de contenedores (`stack`, `queue`, `priority_queue`).
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre `Lista<T>` con nodo centinela y `ListaDoble`, pila sobre arreglo con balanceo de expresiones, cola circular y cola dinámica `O(1)`, patrones clásicos de parcial con adaptadores STL (`MiCola` con dos pilas, palíndromos y sistema *Undo/Redo*) y ejercicio integrador estilo examen final libre.
+- **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
+
+### Módulo 5 — Estructuras No Lineales Jerárquicas: Árboles (`Modulo_5/`)
+
+Introduce las estructuras de datos jerárquicas y no lineales, sus clasificaciones, aplicaciones clásicas y el diseño de Árboles Binarios de Búsqueda a lo largo de tres capítulos, ejercicios prácticos y evaluaciones teóricas:
+
+- **Fundamentos y Terminología de Árboles**: definición de árbol frente a estructuras lineales y grafos, jerarquía sin ciclos y conceptos esenciales (raíz, padre, hijos, hermanos, hojas, nodos internos, subárboles, caminos, profundidad/nivel y altura).
+- **Tipos de Árboles y Aplicaciones Clásicas**: árboles generales, m-arios y binarios; diferencia entre árbol binario lleno (*Full*) y completo (*Complete*); y aplicaciones clásicas como árboles de expresión (notaciones prefija, infija y posfija) y árboles de Huffman (códigos libres de prefijos).
+- **Árboles Binarios de Búsqueda (ABB / BST)**: definición recursiva y propiedad global de orden, ventajas frente a arreglos ordenados, riesgo de degeneración (`O(log n)` a `O(n)`), recorridos en profundidad (preorden, inorden y posorden) y por niveles (BFS con `queue`), y los tres casos de eliminación (hoja, un hijo y dos hijos mediante predecesor o sucesor inorden).
+- **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ sobre implementación completa de `ABB<T>`, árbol `AVL` con factor de balance y rotaciones simples/dobles (`LL`, `RR`, `LR`, `RL`), cola de prioridad (`Max-Heap` sobre arreglo) con validaciones de montículo y de ABB tipo parcial, y ejercicios integradores estilo examen final (verificación de balanceo con tolerancia `<= 2` y estricta `<= 1` en `O(n)`, conteo con poda y ancestro común más bajo `LCA`).
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
 ## Compilación y ejecución

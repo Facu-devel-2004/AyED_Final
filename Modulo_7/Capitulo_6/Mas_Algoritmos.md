@@ -20,3 +20,21 @@ Resuelve caminos minimos desde un origen unico permitiendo pesos sinapticos:
 - Como un camino simple sin ciclos tiene a lo sumo |V| - 1 aristas, relaja todas las aristas del grafo |V| - 1 veces consecutivas.
 
 - _Deteccion de ciclos negativos:_
+  Realiza una iteracion adicional (la |V|-esima); si alguna arista admite relajacion existe un ciclo de peso negativo alcanzable desde el origen.
+
+- _Complejidad:_
+  O(|V| . |E|).
+
+## Clausura Transitiva y Todos los Pares
+
+Ambos emplean Programacion Dinamica sobre matrices de tamaño |V| x |V|.
+
+- _Algoritmo de Warshall:_
+  Determina si existe almenos un camino entre cada par de vertices i y j usando logica booleana.
+
+- _Algoritmo de Floyd-Warshall:_
+  Calcula la distancia minima entre todo par (i, j) (sin ciclos negativos).
+
+## Problemas de Flujo (Redes de Flujo)
+
+En el programa oficial y en Joyanes se introduce el modelado de redes de flujo; grafos dirigidos ponderados donde cada peso representa la capacidad maxima de un conducto, con un vertice fuente (solo genera flujo) y un vertice sumidero (recibe el flujo). El objetivo es maximizar el flujo total enviado desde la fuente hasta el sumidero sin violar las capacidades de las aristas ni la conservacion de flujo en nodos intermedios.

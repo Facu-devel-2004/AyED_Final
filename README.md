@@ -1,6 +1,6 @@
 # Algoritmos y Estructuras de Datos (AyED)
 
-Repositorio de estudio de la materia **Algoritmos y Estructuras de Datos (AyED)**. Reúne apuntes teóricos en Markdown, ejemplos de código en C++ y ejercicios prácticos y teóricos organizados por módulos.
+Repositorio de estudio de la materia **Algoritmos y Estructuras de Datos (AyED)**. Reúne apuntes teóricos en Markdown, ejemplos de código en C++, ejercicios prácticos y teóricos, y simulacros de examen final libre organizados por módulos.
 
 ## Estructura del repositorio
 
@@ -55,16 +55,24 @@ AyED/
 │   ├── Capitulo_4/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
-└── Modulo_7/
-    ├── Capitulo_1/
-    ├── Capitulo_2/
-    ├── Capitulo_3/
-    ├── Capitulo_4/
-    ├── Capitulo_5/
-    ├── Capitulo_6/
-    ├── Capitulo_7/
-    ├── Ejercicios_Practicos/
-    └── Ejercicios_Teoricos/
+├── Modulo_7/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Capitulo_4/
+│   ├── Capitulo_5/
+│   ├── Capitulo_6/
+│   ├── Capitulo_7/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
+└── Modulo_8/
+    ├── README_SIMULACROS.md
+    ├── cronometro.sh
+    ├── final_01_ark_systems/
+    ├── final_02_conae_marte/
+    ├── final_03_sanatorio_iot/
+    ├── final_04_desafio_infraestructura/
+    └── final_05_desafio_integrador_total/
 ```
 
 ## Módulos
@@ -155,6 +163,19 @@ Estudia el modelado con grafos, sus representaciones en memoria, los recorridos 
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ con ejercicios estilo examen final sobre conectividad (`BFS`), detección de ciclos (`DFS`) y bipartición por bicoloración (`GrafoARK` y `GrafoBipartito`); red de sensores sobre `map<string, vector<string>>`, distancias mínimas con `BFS` y saltos mínimos de caballo en grilla 2D (`RedDeSensores`, `GrafoDistanciaBFS`); ordenamiento topológico de Kahn y MST con Kruskal (`UnionFind`) y Prim; y caminos mínimos con Dijkstra (reconstrucción de ruta y ruta óptima con dos paradas en cualquier orden) y Floyd-Warshall (`O(V^3)`).
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
+### Módulo 8 — Simulacros de Examen Final Libre (`Modulo_8/`)
+
+Ofrece un entorno de entrenamiento y autoevaluación en **C++11** que replica la modalidad del Examen Final Libre (FCEFyN - UNC) con límite estricto de 120 minutos. A diferencia de los módulos anteriores, se organiza en torno a una guía central, un script cronómetro/evaluador y cinco simulacros integradores completos:
+
+- **Guía de Simulacros (`README_SIMULACROS.md`)**: detalla la grilla de puntuación (`100 pts`: `70 pts` de práctica distribuidos en `p1` 20 pts, `p2` 25 pts y `p3` 25 pts, más `30 pts` de teoría; aprobación mínima `60/100`), las reglas de simulación (`g++ -std=c++11 -Wall -Wextra`, `using namespace std;` sin modificar firmas ni `main()`) y una tabla para el registro personal de intentos.
+- **Cronómetro y Evaluador (`cronometro.sh`)**: script en Bash con los comandos `iniciar`, `estado`, `evaluar` y `reiniciar` (para los exámenes `1..5`), cuenta regresiva de `120:00`, compilación automática, ejecución de los tres problemas prácticos con *timeout* de 3 segundos, lanzamiento interactivo de `p4_teoria` y cálculo de la nota final.
+- **Estructura de cada simulacro (`final_01` a `final_05`)**: cada carpeta reúne la hoja de consignas (`ENUNCIADO.md`), un `Makefile` (`all`, `p1`, `p2`, `p3`, `teoria`, `clean`), tres ejercicios prácticos autocorregibles (`p1_lineales.cpp`, `p2_arboles.cpp` y `p3_grafos.cpp`) y un cuestionario teórico interactivo (`p4_teoria.cpp` con 5 preguntas de 6 pts cada una).
+- **Simulacro 01 — ARK-Systems (`final_01_ark_systems/`)**: fiel al modelo real; procesamiento de flujo en `Robot` con `queue`, `stack` y lista simplemente enlazada dinámica (`new`/`delete`), verificación de balanceo en `ABB` con tolerancia `|hI - hD| <= 2`, grafo no dirigido con conectividad (`BFS`) y detección de ciclos (`DFS`), y teoría sobre modelado árbol/grafo, *Max-Heap*, trazas en listas y notación asintótica (`O`, `Ω`, `Θ`).
+- **Simulacro 02 — CONAE-Marte (`final_02_conae_marte/`)**: fiel al modelo real y Parcial 1; `ColaDeComandos` heredada de `queue<Comando>` con consultas recursivas e iterativas no destructivas, balanceo estricto en `BST` (`|hI - hD| <= 1`), `RedDeSensores` sobre `map<string, vector<string>>` con `set<string>` y `DFS`, y teoría sobre FIFO, listas enlazadas, `nullptr`, recorridos en ABB y tablas hash.
+- **Simulacro 03 — Sanatorio IoT (`final_03_sanatorio_iot/`)**: integración de Parciales 1 y 2; `MiCola` implementada con dos `stack<int>` y deduplicación consecutiva en pila, auditoría estructural en `MonitorArbol` (validación global estricta de ABB y propiedad *Max-Heap*), distancia mínima por `BFS` sobre grafo dinámico `list<int>*` (`GrafoRed`), y teoría sobre colas/pilas, borrado con dos hijos en ABB, polimorfismo con destructores virtuales, ordenamiento y listas de adyacencia dirigidas.
+- **Simulacro 04 — Desafío Infraestructura (`final_04_desafio_infraestructura/`)**: nivel desafío I; `ColaCircular` sobre arreglo estático sin contador auxiliar y ordenamiento estable con *Merge Sort* sobre `Paquete`, `TelemetriaABB` (borrado en los 3 casos, búsqueda en rango con poda y ancestro común más bajo `LCA`), ordenamiento topológico de Kahn (`PlanificadorDAG`) y Dijkstra con parada obligatoria (`RedElectrica`), y teoría sobre *Quick Sort*, hash cerrado, rotaciones AVL, Dijkstra vs. Bellman-Ford y Hanói en el *Call Stack*.
+- **Simulacro 05 — Desafío Integrador Total (`final_05_desafio_integrador_total/`)**: nivel desafío II; POO polimórfica (`Dispositivo` y derivadas), balanceo de delimitadores `()[]{}` con `stack<char>` e inserción por posición en `ListaSimple`, inserción auto-balanceada en `AVL` con las 4 rotaciones (`LL`, `RR`, `LR`, `RL`), MST con Kruskal y *Union-Find* (admitiendo pesos negativos) y saltos mínimos de caballo con `BFS` en grilla 2D, y teoría sobre `bitset`/*bitwise*, árboles B/B+, Splay/AVL/Rojo-Negro, búsqueda por interpolación y circuitos eulerianos vs. hamiltonianos/TSP.
+
 ## Compilación y ejecución
 
 Desde la raíz del repositorio, podés compilar y ejecutar cualquier archivo `.cpp` que cuente con una función `main()` usando `g++`:
@@ -169,4 +190,21 @@ Por ejemplo:
 ```bash
 g++ -std=c++17 -Wall -Wextra Modulo_1/Ejercicios_Practicos/ej1_punteros_modulos.cpp -o ej1
 ./ej1
+```
+
+### Simulacros del Módulo 8 (`C++11`, `Makefile` y cronómetro)
+
+Los simulacros de `Modulo_8/` utilizan el estándar **C++11** (`-std=c++11 -Wall -Wextra`) y se gestionan mediante `./cronometro.sh` o el `Makefile` incluido en cada examen:
+
+```bash
+# Desde Modulo_8/: iniciar, consultar progreso y evaluar el simulacro 1..5
+cd Modulo_8
+./cronometro.sh iniciar 1
+./cronometro.sh estado 1
+./cronometro.sh evaluar 1
+
+# O compilar y ejecutar ejercicios individuales dentro de un simulacro
+cd Modulo_8/final_01_ark_systems
+make p1 && ./p1_lineales
+make teoria && ./p4_teoria
 ```

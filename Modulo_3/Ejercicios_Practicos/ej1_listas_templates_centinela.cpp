@@ -38,16 +38,46 @@ private:
     // 4) d >= czo->get_dato() (al final antes del centinela si (czo->get_next())->get_next() == nullptr,
     //    o avanzar recursivamente con resto()->addO(d, czo))
     void addO(T d, Nodo<T>* ant) {
-      // TODO: Implementar aquí
-      
+      // DONE: Implementar aquí
+      if(esvacia()){
+        add(d);
+        return;
+      }
 
+      if(d < czo->get_dato() && ant == nullptr){
+        add(d);
+        return;
+      }
+
+      if(d < czo->get_dato() && ant != nullptr){
+        Nodo<T> *nuevo = new Nodo<T>(d);
+        nuevo->set_next(czo);
+        ant->set_next(nuevo);
+        return;
+      }
+
+      if(d >= czo->get_dato() && !resto()->esvacia()){
+        return resto()->addO(d, czo);
+      } else {
+        Nodo<T> *nuevo = new Nodo<T>(d);
+        nuevo->set_next(czo->get_next());
+        czo->set_next(nuevo);
+        return;
+      }
     }
 
     // Helper recursivo para eliminar la primera aparicion de d.
     // Si d == cabeza(): si ant == nullptr llamar a borrar(); si no, puentear con
     // ant->set_next(czo->get_next()) y liberar czo. Si no coincide y !esvacia(), avanzar con resto()->borrarD(d, czo).
     void borrarD(T d, Nodo<T>* ant) {
-        // TODO: Implementar aquí
+      // TODO: Implementar aquí
+      if(esvacia()){
+        return;
+      }
+
+      if(d == cabeza() && ant == nullptr){
+        
+      }
     }
 
 public:
@@ -86,46 +116,81 @@ public:
 
     // Retorna la cantidad de elementos validos de forma recursiva.
     int size() {
-        // TODO: Implementar aquí
-        return 0;
+      // DONE: Implementar aquí
+      if (!esvacia()){ 
+          return 1 + resto()->size();
+        }
+      return 0;
     }
 
     // Retorna de forma recursiva el ultimo dato valido antes del centinela.
     T last() {
-      // FIX: Implementar aquí
-      if(!es_vacio()){
-        czo->set_next(czo);
-        return last();
-    }
-      return czo->get_dato();
+      // DONE: Implementar aquí
+      if(esvacia()){
+        return T();
+      }
+
+      if(!resto()->esvacia()) {
+        return resto()->last();
+      }
+
+      return cabeza();
     }
 
     // Elimina el primer nodo en O(1).
     void borrar() {
-        // TODO: Implementar aquí
+      // DONE: Implementar aquí
+      if(esvacia()){
+        return;
+      }
+
+      Nodo<T> *aux = czo;
+      czo = czo->get_next();
+      delete aux;
     }
 
     // Elimina el ultimo nodo valido de forma recursiva usando el truco del centinela:
     // cuando (czo->get_next())->get_next() == nullptr, elimina el centinela y convierte a czo en el nuevo centinela.
     void borrar_last() {
-        // TODO: Implementar aquí
+      // DONE:Implementar aquí
+      if(esvacia()){
+        return;
+      }
+
+      if(!resto()->esvacia()){
+        return resto()->borrar_last();
+      }
+
+      delete czo->get_next();
+      czo->set_next(nullptr);
+      return;
     }
 
     // Concatena los elementos de l1 al inicio de this de forma recursiva en el camino de retorno
     // para conservar el orden de l1.
     void concat(Lista<T>* l1) {
-        // TODO: Implementar aquí
+      // TODO: Implementar aquí
+      
     }
 
     // Busqueda recursiva de d en la lista.
     bool esta(T d) {
-        // TODO: Implementar aquí
+      // DONE: Implementar aquí
+      if(esvacia()){
         return false;
+      }
+
+      if(cabeza() == d){
+        return true;
+      } else {
+        return resto()->esta(d);
+      }
     }
 
     // Inserta d manteniendo orden ascendente (invoca a addO(d, nullptr)).
     void addOrdenado(T d) {
-        // TODO: Implementar aquí
+      // TODO: Implementar aquí
+      
     }
 
     // Elimina la primera ocurrencia de d (invoca a borrarD(d, nullptr)).

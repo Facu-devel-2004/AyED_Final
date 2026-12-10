@@ -48,11 +48,21 @@ AyED/
 │   ├── Capitulo_3/
 │   ├── Ejercicios_Practicos/
 │   └── Ejercicios_Teoricos/
-└── Modulo_6/
+├── Modulo_6/
+│   ├── Capitulo_1/
+│   ├── Capitulo_2/
+│   ├── Capitulo_3/
+│   ├── Capitulo_4/
+│   ├── Ejercicios_Practicos/
+│   └── Ejercicios_Teoricos/
+└── Modulo_7/
     ├── Capitulo_1/
     ├── Capitulo_2/
     ├── Capitulo_3/
     ├── Capitulo_4/
+    ├── Capitulo_5/
+    ├── Capitulo_6/
+    ├── Capitulo_7/
     ├── Ejercicios_Practicos/
     └── Ejercicios_Teoricos/
 ```
@@ -129,6 +139,20 @@ Aborda los criterios y algoritmos clásicos y avanzados de búsqueda, el diseño
 - **Tablas de Dispersión (*Hash Tables*)**: definición del TDA (`O(1)` promedio), factor de carga (`λ = N / M`), propiedades de una función hash, resolución de colisiones por dispersión abierta (encadenamiento) y dispersión cerrada (sondeo lineal, cuadrático y doble dispersión), y manejo del borrado lógico mediante estados `VACIO`, `OCUPADO` y `BORRADO`.
 - **Conjuntos (*Set*), Bolsas (*Multiset*) y Diccionarios (*Map*)**: definición del TAD Conjunto (elementos únicos sin índice) frente a Bolsa (con duplicados) y sus seis operaciones fundamentales (pertenencia, unión, intersección, diferencia, subconjunto y cardinalidad).
 - **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ con comparativa de comparaciones entre búsqueda lineal, binaria (iterativa y recursiva) e interpolación; funciones hash para cadenas (suma ASCII vs. polinomial) con `HashAbierta` y `HashCerrada` de tres estados; y operaciones sobre `set`, `unordered_set`, diccionarios de frecuencias (`map`/`unordered_map`) y conjuntos de bits (`bitset<8>` y máscaras *bitwise*).
+- **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
+
+### Módulo 7 — Teoría y Algoritmos de Grafos (`Modulo_7/`)
+
+Estudia el modelado con grafos, sus representaciones en memoria, los recorridos fundamentales y los algoritmos clásicos sobre redes y caminos a lo largo de siete capítulos, ejercicios prácticos y evaluaciones teóricas:
+
+- **Fundamentos, Definición Formal y Terminología**: definición formal de grafo `G = (V, E)`, clasificación (no dirigido, dirigido y ponderado), grados (`inG`, `outG` y grado total), vértices adyacentes, caminos y ciclos, grafos completos, niveles de conectividad (conexo, fuertemente conexo y débilmente conexo) y puntos de articulación.
+- **Representación Computacional de Grafos**: comparación entre matriz de adyacencia (`|V| x |V|`, matriz de pesos y simetría en grafos no dirigidos) y lista de adyacencia (`vector<vector<int>>` o `map<string, vector<string>>`, almacenando aristas salientes en grafos dirigidos).
+- **Recorridos de Grafos (BFS y DFS)**: control de nodos visitados para evitar bucles infinitos; búsqueda en anchura (*BFS*, por niveles con cola FIFO en `O(|V| + |E|)` para distancias mínimas en grafos no ponderados), búsqueda en profundidad (*DFS*, con pila implícita o explícita y *backtracking* en `O(|V| + |E|)`) y criterios de elección entre ambos.
+- **DAGs y Ordenamiento Topológico**: grafos dirigidos acíclicos (DAG) para modelar dependencias, condiciones de existencia y no unicidad del orden topológico, y algoritmo de Kahn basado en grados de entrada y cola (`O(|V| + |E|)`) con detección de ciclos dirigidos.
+- **Árboles de Expansión Mínima (MST)**: propiedades del subgrafo de peso mínimo (`|V| - 1` aristas, unicidad y validez con pesos negativos), algoritmo de Prim (`O(|E| log |V|)` con *Min-Heap* o `O(|V|^2)`) y algoritmo de Kruskal (`O(|E| log |E|)`) apoyado en conjuntos disjuntos (*Union-Find* con compresión de caminos y unión por rango).
+- **Caminos Más Cortos, Clausura Transitiva y Redes de Flujo**: algoritmo voraz de Dijkstra (`O((|V| + |E|) log |V|)` para pesos no negativos mediante relajación), Bellman-Ford (`O(|V| · |E|)` con pesos negativos y detección de ciclos negativos), programación dinámica matricial con Warshall (clausura transitiva) y Floyd-Warshall (todos los pares), e introducción al modelado de redes de flujo (capacidades, fuente y sumidero).
+- **Circuitos Eulerianos, Ciclos Hamiltonianos y TSP**: contraste entre el problema euleriano (`O(|E|)`, basado en paridad de grados o `inG == outG`) y el hamiltoniano (`O(n!)`, propiedad global); algoritmo de Hierholzer con pila para circuitos eulerianos, búsqueda por *backtracking* para ciclos hamiltonianos y planteo del Problema del Viajante (*TSP*).
+- **Ejercicios Prácticos (`Ejercicios_Practicos/`)**: prácticas en C++ con ejercicios estilo examen final sobre conectividad (`BFS`), detección de ciclos (`DFS`) y bipartición por bicoloración (`GrafoARK` y `GrafoBipartito`); red de sensores sobre `map<string, vector<string>>`, distancias mínimas con `BFS` y saltos mínimos de caballo en grilla 2D (`RedDeSensores`, `GrafoDistanciaBFS`); ordenamiento topológico de Kahn y MST con Kruskal (`UnionFind`) y Prim; y caminos mínimos con Dijkstra (reconstrucción de ruta y ruta óptima con dos paradas en cualquier orden) y Floyd-Warshall (`O(V^3)`).
 - **Ejercicios Teóricos (`Ejercicios_Teoricos/`)**: guía de desarrollo teórico y trazas manuales, cuestionario tipo examen y simulador interactivo en C++.
 
 ## Compilación y ejecución

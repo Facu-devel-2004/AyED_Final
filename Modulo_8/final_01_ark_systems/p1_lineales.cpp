@@ -43,8 +43,55 @@ private:
 };
 
 int Robot::procesarFlujo() {
-    // IMPLEMENTE AQUI
+  // IMPLEMENTE AQUI
+  queue<int> colaCopia = colaEntrada;
+
+  while (!colaCopia.empty()){
+    int valorQ = colaCopia.front();
+    colaCopia.pop();
+    if(valorQ >= umbral){
+      pilaUrgentes.push(valorQ);
+    }
+  }
+
+  if(pilaUrgentes.empty()){
     return -1;
+  }
+
+  //Armo el primer nodo.
+  Node *actual = new Node(pilaUrgentes.top());
+  pilaUrgentes.pop();
+
+  Node *ultimo = actual;
+
+  while (!pilaUrgentes.empty()){
+    Node *nuevo = new Node(pilaUrgentes.top());
+    pilaUrgentes.pop();
+
+    ultimo->next = nuevo;
+    ultimo = nuevo;
+  }
+
+  // Encontrar el maximo.
+  int valMAX = actual->v;
+  Node *aux = actual;
+  while(aux != nullptr){
+    if(aux->v > valMAX){
+      valMAX = aux->v;
+    }
+    aux = aux->next;
+  }
+  
+
+  // Destruyo los nodos.
+  Node *aux2 = actual;
+  while(aux2 != nullptr){
+    Node *aux3 = aux2->next;
+    delete aux2;
+    aux2 = aux3;
+  }
+
+  return valMAX;
 }
 
 // ============================================================================

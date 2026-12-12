@@ -65,9 +65,18 @@ private:
 };
 
 int ABB::altura(Node* t) {
-    // IMPLEMENTE AQUI
-    (void)t;
+  // IMPLEMENTE AQUI
+  if(t == nullptr){
     return 0;
+  }
+  
+  if(t->left == nullptr && t->right == nullptr){
+    return 1;
+  }
+  
+  int izq = altura(t->left);
+  int der = altura(t->right);
+  return 1 + ((izq > der) ? izq : der);
 }
 
 bool ABB::check(Node* t) {
